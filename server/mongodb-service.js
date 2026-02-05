@@ -311,10 +311,15 @@ app.delete('/api/evaluations/:id', async (req, res) => {
 });
 
 // Ruta catch-all para SPA (debe ir al final, después de todas las rutas API)
-// En Express 5.x, usar '/*' en lugar de '*'
+// En Express 5.x, usar un middleware en lugar de una ruta con patrón
 if (NODE_ENV === 'production') {
-  app.get('/*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../dist/index.html'));
+  app.use((req, res, next) => {
+    // Si la ruta no comienza con /api, servir el frontend
+    if (!req.path.startsWith('/api')) {
+      res.sendFile(path.join(__dirname, '../dist/index.html'));
+    } else {
+      next();
+    }
   });
 }
 
