@@ -1,0 +1,21 @@
+services:
+  # Servicio único: Backend API + Frontend estático
+  - type: web
+    name: perxia-eval-dashboard
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:production
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DATABASE
+        value: perxia-eval
+      - key: MONGODB_COLLECTION
+        value: push-evaluations
+      - key: PORT
+        value: 10000
+    healthCheckPath: /api/health
