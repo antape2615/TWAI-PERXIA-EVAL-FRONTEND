@@ -15,7 +15,7 @@ services:
       - key: MONGODB_DATABASE
         value: perxia-eval
       - key: MONGODB_COLLECTION
-        value: push-evaluations
+        value: push-evaluations-terpel-demo
       - key: PORT
         value: 10000
     healthCheckPath: /api/health

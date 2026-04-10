@@ -42,7 +42,7 @@ const NODE_ENV = process.env.NODE_ENV || 'development';
 // Configuración de MongoDB
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/perxia-eval';
 const MONGODB_DATABASE = process.env.MONGODB_DATABASE || 'EVALIA';
-const MONGODB_COLLECTION = process.env.MONGODB_COLLECTION || 'push-evaluations';
+const MONGODB_COLLECTION = process.env.MONGODB_COLLECTION || 'push-evaluations-terpel-demo';
 
 let client = null;
 let db = null;

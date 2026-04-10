@@ -37,7 +37,7 @@ if (!uri || uri.includes('localhost')) {
 }
 
 const dbName = 'perxia-eval';  // Database correcta basada en el log
-const collectionName = 'push-evaluations';
+const collectionName = 'push-evaluations-terpel-demo';
 
 async function updateDatesToJanuary2026() {
   const client = new MongoClient(uri);
